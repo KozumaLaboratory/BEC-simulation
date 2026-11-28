@@ -24,8 +24,8 @@ using LinearAlgebra
 using SpinorBEC
 
 # ---- reference: polynomials in (x, y) as Dict{(i,j) => coeff} ---------------
-const _Poly = Dict{Tuple{Int,Int},Float64}
-_padd!(p::_Poly, k, v) = (p[k] = get(p, k, 0.0) + v; p)
+const _Poly = Dict{Tuple{Int, Int}, Float64}
+_padd!(p::_Poly, k, v) = (p[k]=get(p, k, 0.0) + v; p)
 function _pmul(p::_Poly, q::_Poly)
     r = _Poly()
     for (k1, v1) in p, (k2, v2) in q
@@ -64,9 +64,10 @@ function _reference_operator(n::Int, Ω, ε, α; qscale=1.0)
     adv(f) = _psum(_pmul(wx, _pdiff(f, 1)), _pmul(wy, _pdiff(f, 2)))
     lap(f) = _psum(_pdiff(_pmul(Q, _pdiff(f, 1)), 1), _pdiff(_pmul(Q, _pdiff(f, 2)), 2))
     M = zeros(2N, 2N)
-    put!(rowoff, col, p) = for (k, v) in p
-        M[rowoff + idx[k], col] += v
-    end
+    put!(rowoff, col, p) =
+        for (k, v) in p
+            M[rowoff + idx[k], col] += v
+        end
     for (j, k) in enumerate(basis)
         m = _Poly(k => 1.0)
         put!(0, j, _pscale(adv(m), -1.0))       # δφ = m → ∂t δφ
@@ -77,7 +78,8 @@ function _reference_operator(n::Int, Ω, ε, α; qscale=1.0)
     M
 end
 
-_reference_growth(n, Ω, ε, α; kw...) = maximum(real, eigvals(_reference_operator(n, Ω, ε, α; kw...)))
+_reference_growth(n, Ω, ε, α; kw...) =
+    maximum(real, eigvals(_reference_operator(n, Ω, ε, α; kw...)))
 
 "First Ω in (lo, hi) at which the reference operator on the connected branch goes unstable."
 function _reference_threshold(ε; lo, hi, n=3)
@@ -165,8 +167,12 @@ end
             (sqrt(W), t * (1 - (2 - t^2) * W))
         end
         Ωm, εm = mutant(0.62)
-        g_lo = _reference_growth(3, Ωm - 2e-3, εm, rotating_ellipse_stationary_alphas(Ωm - 2e-3, εm)[end])
-        g_hi = _reference_growth(3, Ωm + 2e-3, εm, rotating_ellipse_stationary_alphas(Ωm + 2e-3, εm)[end])
+        g_lo = _reference_growth(
+            3, Ωm - 2e-3, εm, rotating_ellipse_stationary_alphas(Ωm - 2e-3, εm)[end]
+        )
+        g_hi = _reference_growth(
+            3, Ωm + 2e-3, εm, rotating_ellipse_stationary_alphas(Ωm + 2e-3, εm)[end]
+        )
         # a true boundary point separates stable from unstable; the mutant does not
         @test !(g_lo < 1e-9 && g_hi > 1e-3)
         # … and the reference is not inert either: doubling the density-gradient

@@ -77,9 +77,13 @@ inner arch returns to `ε = 0` at [`ROTATING_ELLIPSE_OMEGA0`](@ref) and the oute
 one at `Ω = 1`.
 """
 function rotating_ellipse_instability_boundary(t::Real; arch::Symbol=:inner)
-    s = arch === :inner ? 1.0 :
-        arch === :outer ? -1.0 :
+    s = if arch === :inner
+        1.0
+    elseif arch === :outer
+        -1.0
+    else
         throw(ArgumentError("arch must be :inner or :outer, got $(repr(arch))"))
+    end
     tmax = arch === :inner ? ROTATING_ELLIPSE_T0 : 1.0
     0 <= t <= tmax + 1e-12 ||
         throw(DomainError(t, "deformation outside the $(arch) arch, 0 ≤ t ≤ $(tmax)"))
