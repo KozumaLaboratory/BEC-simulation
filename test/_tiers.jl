@@ -580,6 +580,10 @@ const CI_EXTRA = [
     # Magnitude oracle for the dipolar kernel. The existing kernel test pins
     # symmetry and direction only — a kernel scaled by any constant passes it.
     "oracles/test_dipolar_magnetostriction_magnitude.jl",
+    # Closed-form degree-3 instability boundary of the rotating-ellipse
+    # stationary state (vortex nucleation threshold) against a brute-force
+    # polynomial eigenproblem that shares nothing with it. Pure linear algebra.
+    "oracles/test_rotating_ellipse_instability.jl",
     # The `kind: scalar_egpe` YAML wiring: parse, step types, refusals, one
     # end-to-end run. The solver existed for two months with no way to reach it.
     "workflow/test_scalar_egpe_yaml.jl",

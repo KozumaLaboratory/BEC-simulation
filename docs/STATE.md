@@ -281,7 +281,7 @@ as complete.
 | `src/solvers/` | 2 | 46 |
 | `src/workflow/` | 5 | 131 |
 | `src/foundation/` | 1 | 41 |
-| `src/analysis/` | 1 | 51 |
+| `src/analysis/` | 1 | 52 |
 
 Where the ratio is low the code is the only authority; `CLAUDE.md`'s subsystem
 catalog is a curated summary and carries no staleness gate.
